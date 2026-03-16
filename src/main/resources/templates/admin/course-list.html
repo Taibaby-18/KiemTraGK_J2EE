@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý Học Phần (ADMIN)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <h2>Quản lý Học Phần</h2>
+    <a th:href="@{/admin/courses/add}" class="btn btn-primary mb-3">Thêm Học Phần Mới</a>
+    <a th:href="@{/home}" class="btn btn-secondary mb-3 ms-2">Về Trang Chủ</a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Tên Học Phần</th>
+            <th>Hình ảnh</th>
+            <th>Tín chỉ</th>
+            <th>Giảng viên</th>
+            <th>Danh mục</th>
+            <th>Hành động</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="course : ${courses}">
+            <td th:text="${course.id}">1</td>
+            <td th:text="${course.name}">Tên</td>
+            <td><img th:src="${course.image}" width="80" alt="img"></td>
+            <td th:text="${course.credits}">3</td>
+            <td th:text="${course.lecturer}">GV</td>
+            <td th:text="${course.category != null ? course.category.name : ''}">Danh mục</td>
+            <td>
+                <a th:href="@{/admin/courses/edit/{id}(id=${course.id})}" class="btn btn-warning btn-sm">Sửa</a>
+                <a th:href="@{/admin/courses/delete/{id}(id=${course.id})}" class="btn btn-danger btn-sm" onclick="return confirm('Bạn có chắc muốn xóa học phần này?');">Xóa</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
